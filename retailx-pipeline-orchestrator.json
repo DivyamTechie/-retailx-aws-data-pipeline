@@ -1,0 +1,22 @@
+{
+  "Comment": "RetailX Pipeline - Cleaning then Gold",
+  "StartAt": "RunCleaningJob",
+  "States": {
+    "RunCleaningJob": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::glue:startJobRun.sync",
+      "Parameters": {
+        "JobName": "retailx_data_cleaning"
+      },
+      "Next": "RunGoldJob"
+    },
+    "RunGoldJob": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::glue:startJobRun.sync",
+      "Parameters": {
+        "JobName": "retailx_gold_warehouse"
+      },
+      "End": true
+    }
+  }
+}
